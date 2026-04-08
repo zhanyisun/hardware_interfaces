@@ -21,7 +21,7 @@ reset_all_elgato_devices()
 server = ms.ManipServer()
 if not server.initialize(
     # "/home/xuxm/hardware_interfaces_internal/workcell/table_top_manip/config/single_arm_evaluation.yaml"
-    "/home/yifanhou/git/hardware_interfaces_internal/workcell/table_top_manip/config/single_arm_evaluation.yaml"
+    "/home/zhanyi/hardware_interfaces/workcell/table_top_manip/config/single_arm_evaluation.yaml"
     # "/home/yifan/git/hardware_interfaces_internal/workcell/table_top_manip/config/right_arm_coinft.yaml"
 ):
     raise RuntimeError("Failed to initialize server")

@@ -121,7 +121,7 @@ int main() {
 
   // open file
   const std::string CONFIG_PATH =
-      "/home/xuxm/hardware_interfaces_internal/applications/"
+      "/home/zhanyi/hardware_interfaces/applications/"
       "ft_calibration/"
       "config/ft_calibration.yaml";
   YAML::Node config{};
