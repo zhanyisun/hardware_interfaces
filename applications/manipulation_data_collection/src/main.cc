@@ -2,6 +2,7 @@
 #include <fcntl.h>
 #include <termios.h>
 #include <csignal>
+#include <cstdlib>
 #include <iostream>
 #include <mutex>
 #include <Eigen/Geometry>
@@ -88,10 +89,14 @@ void main_print(const std::string& msg) {
 
 int main() {
   // read config files
+  const char* hw_config_dir = std::getenv("DICE_HARDWARE_CONFIG_FOLDERS");
+  if (hw_config_dir == nullptr) {
+    std::cerr << "ERROR: DICE_HARDWARE_CONFIG_FOLDERS not set. "
+              << "Run: source prepare.sh" << std::endl;
+    return 1;
+  }
   const std::string config_path =
-      "/home/zhanyi/hardware_interfaces/workcell/"
-      "table_top_manip/"
-      "config/single_arm_data_collection.yaml";
+      std::string(hw_config_dir) + "/single_arm_data_collection.yaml";
 
   ManipServer server(config_path);
 

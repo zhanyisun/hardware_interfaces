@@ -1,4 +1,5 @@
 #include <unistd.h>
+#include <cstdlib>
 #include <memory>
 
 #include <yaml-cpp/yaml.h>
@@ -120,10 +121,14 @@ int main() {
   AdmittanceController::AdmittanceControllerConfig admittance_config;
 
   // open file
+  const char* hw_root = std::getenv("DICE_HARDWARE_INTERFACES_ROOT");
+  if (hw_root == nullptr) {
+    std::cerr << "ERROR: DICE_HARDWARE_INTERFACES_ROOT not set." << std::endl;
+    return 1;
+  }
   const std::string CONFIG_PATH =
-      "/home/zhanyi/hardware_interfaces/applications/"
-      "ft_calibration/"
-      "config/ft_calibration.yaml";
+      std::string(hw_root) + "/applications/"
+      "ft_calibration/config/ft_calibration.yaml";
   YAML::Node config{};
   try {
     config = YAML::LoadFile(CONFIG_PATH);
